@@ -6,6 +6,13 @@
   <title>Репка — семена, грядки и уход за участком</title>
   <link rel="icon" href="logo.png" type="image/png">
   <meta name="description" content="Репка помогает вести семена, схему участка, рассаду, многолетники и дела СНТ. Скачать в RuStore.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Репка — садовый дневник в кармане">
+  <meta property="og:description" content="Семена, грядки, рассада и дела СНТ — в одном приложении. Скачать в RuStore.">
+  <meta property="og:image" content="https://repka-crop.ru/screens/01_vse_v_odnom_meste.jpg">
+  <meta property="og:url" content="https://repka-crop.ru/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
@@ -110,6 +117,24 @@
       color: var(--muted);
       font-size: 18px;
     }
+    .pains {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .pains li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-weight: 600;
+    }
+    .pains li::before {
+      content: "✓";
+      color: var(--green-dark);
+      font-weight: 800;
+    }
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -136,13 +161,18 @@
       padding: 18px 0 10px;
     }
     .shot {
-      display: block;
-      text-decoration: none;
+      margin: 0;
       filter: drop-shadow(0 12px 28px rgba(48, 72, 24, 0.1));
-      transition: transform 0.2s ease;
     }
-    .shot:hover { transform: translateY(-4px); }
     .shot img { border-radius: 18px; }
+
+    .reviews { grid-template-columns: repeat(3, 1fr); }
+    .review-meta {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
 
     .section { padding: 54px 0 10px; }
     h2 {
@@ -213,11 +243,26 @@
         scroll-snap-type: x mandatory;
       }
       .shot { scroll-snap-align: start; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .reviews { grid-template-columns: 1fr; }
       .close { display: block; }
       .close .btn { margin-top: 18px; }
     }
   </style>
+  <!-- Номер счётчика из Яндекс.Метрики. Пока 0 — код не подключается. -->
+  <script>
+    window.REPKA_METRIKA_ID = 0;
+    (function () {
+      var id = window.REPKA_METRIKA_ID;
+      if (!id) return;
+      (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) return; }
+        k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+      })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+      ym(id, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
@@ -226,8 +271,8 @@
         <img class="logo" src="logo.png" alt="" width="40" height="40">
         РЕПКА
       </a>
-      <a class="btn btn-small" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">
-        RuStore
+      <a class="btn btn-small" data-goal="click_rustore_header" href="https://www.rustore.ru/catalog/app/com.example.repka_crop?utm_source=landing&utm_medium=button&utm_content=header" target="_blank" rel="noopener noreferrer">
+        Скачать
       </a>
     </header>
 
@@ -236,38 +281,43 @@
         <div>
           <p class="eyebrow">ДЛЯ САДА И ОГОРОДА</p>
           <h1>Семена, грядки и уход — в одном приложении</h1>
-          <p class="lead">Репка - это садовый дневник: что посеяно, где растёт, когда поливать и что осталось из семян. Рядом — погода на участке, календарь работ и дела СНТ.</p>
+          <p class="lead">Забудьте, когда что сажать. Репка напомнит про полив, покажет схему грядок и сохранит, какие семена ещё остались.</p>
+          <ul class="pains">
+            <li>Пакетики с семенами не теряются</li>
+            <li>Видно, что где растёт</li>
+            <li>Напоминания про полив и уход</li>
+          </ul>
           <div class="actions">
-            <a class="btn" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">
+            <a class="btn" data-goal="click_rustore_hero" href="https://www.rustore.ru/catalog/app/com.example.repka_crop?utm_source=landing&utm_medium=button&utm_content=hero" target="_blank" rel="noopener noreferrer">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M12 3l4 4h-3v7h-2V7H8l4-4zm-7 14h14v2H5v-2z"/>
               </svg>
               Скачать в RuStore
             </a>
-            <span class="fine">Откроется карточка приложения</span>
+            <span class="fine">Приложение для Android</span>
           </div>
         </div>
-        <a class="hero-shot" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer" aria-label="Открыть Репку в RuStore">
+        <div class="hero-shot">
           <img src="screens/01_vse_v_odnom_meste.jpg" alt="Главный экран Репки: семена, многолетники, участок, календарь и журнал">
-        </a>
+        </div>
       </section>
 
       <section class="shots" aria-label="Экраны приложения">
-        <a class="shot" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">
+        <figure class="shot">
           <img src="screens/02_semena_v_poryadke.jpg" alt="Список семян: культура, сорт, количество и срок годности">
-        </a>
-        <a class="shot" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">
+        </figure>
+        <figure class="shot">
           <img src="screens/03_vshody_pod_prismotron.jpg" alt="Журнал наблюдений: посев рассады по культурам и датам">
-        </a>
-        <a class="shot" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">
+        </figure>
+        <figure class="shot">
           <img src="screens/04_uchastok_na_ladoni.jpg" alt="Схема участка сезона с грядками и посадками">
-        </a>
-        <a class="shot" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">
+        </figure>
+        <figure class="shot">
           <img src="screens/05_mnogoletniki.jpg" alt="Многолетники: кустарники и расписание ухода">
-        </a>
-        <a class="shot" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">
-          <img src="screens/01_vse_v_odnom_meste.jpg" alt="Главный экран и паспорт участка: адрес, взносы, электричество">
-        </a>
+        </figure>
+        <figure class="shot">
+          <img src="screens/01_vse_v_odnom_meste.jpg" alt="Главный экран Репки: семена, многолетники, участок, календарь и журнал">
+        </figure>
       </section>
 
       <section class="section">
@@ -301,12 +351,31 @@
         </div>
       </section>
 
+      <section class="section">
+        <h2>Что говорят садоводы</h2>
+        <p class="intro">★ 5,0 в RuStore · 15 оценок · 9 отзывов</p>
+        <div class="grid reviews">
+          <article class="card">
+            <p>Приложение почти идеальное для огородников.</p>
+            <p class="review-meta">Алла · RuStore</p>
+          </article>
+          <article class="card">
+            <p>Свою тетрадку с ручкой оставил на покой. Отличное приложение, и всё интуитивно понятно.</p>
+            <p class="review-meta">Кирилл · RuStore</p>
+          </article>
+          <article class="card">
+            <p>Приложение понравилось, практически всё понятно интуитивно.</p>
+            <p class="review-meta">Марина · RuStore</p>
+          </article>
+        </div>
+      </section>
+
       <section class="close">
         <div>
           <h2>Установить РЕПКУ</h2>
-          <p>Учёт сада хранится на устройстве. Копию можно сохранить на Яндекс.Диск или в Облако Mail.ru.</p>
+          <p>Приложение для Android. Учёт сада хранится на устройстве, копию можно сохранить на Яндекс.Диск или в Облако Mail.ru.</p>
         </div>
-        <a class="btn" href="https://www.rustore.ru/catalog/app/com.example.repka_crop" target="_blank" rel="noopener noreferrer">Открыть в RuStore</a>
+        <a class="btn" data-goal="click_rustore_close" href="https://www.rustore.ru/catalog/app/com.example.repka_crop?utm_source=landing&utm_medium=button&utm_content=close" target="_blank" rel="noopener noreferrer">Скачать в RuStore</a>
       </section>
     </main>
 
@@ -315,5 +384,13 @@
       <a href="mailto:repka-crop@yandex.ru">repka-crop@yandex.ru</a>
     </footer>
   </div>
+  <script>
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("[data-goal]");
+      var id = window.REPKA_METRIKA_ID;
+      if (!link || !id || typeof ym !== "function") return;
+      ym(id, "reachGoal", link.getAttribute("data-goal"));
+    });
+  </script>
 </body>
 </html>
