@@ -218,8 +218,10 @@
     .seed-demo video {
       width: min(320px, 100%);
       height: auto;
+      box-sizing: border-box;
+      border: 3px solid #111;
       border-radius: 22px;
-      background: #1c2616;
+      background: #111;
     }
     .seed-demo h3 {
       margin: 0 0 8px;
@@ -346,7 +348,7 @@
         <h2>Что лежит внутри</h2>
         <p class="intro">Шесть разделов, которыми пользуются в сезон, а не один раз весной.</p>
         <article class="seed-demo">
-          <video controls playsinline preload="metadata" poster="screens/02_semena_v_poryadke.jpg">
+          <video controls autoplay muted loop playsinline preload="auto" poster="screens/02_semena_v_poryadke.jpg">
             <source src="video/seeds.mp4" type="video/mp4">
           </video>
           <div>
