@@ -215,12 +215,21 @@
       align-items: center;
       margin-bottom: 14px;
     }
-    .seed-demo video {
+    .seed-frame {
       width: min(320px, 100%);
-      height: auto;
       box-sizing: border-box;
       border: 3px solid #111;
       border-radius: 22px;
+      overflow: hidden;
+      background: #111;
+      transform: translateZ(0);
+      -webkit-clip-path: inset(0 round 22px);
+      clip-path: inset(0 round 22px);
+    }
+    .seed-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
       background: #111;
     }
     .seed-demo h3 {
@@ -348,9 +357,11 @@
         <h2>Что лежит внутри</h2>
         <p class="intro">Шесть разделов, которыми пользуются в сезон, а не один раз весной.</p>
         <article class="seed-demo">
-          <video controls autoplay muted loop playsinline preload="auto" poster="screens/02_semena_v_poryadke.jpg">
-            <source src="video/seeds.mp4" type="video/mp4">
-          </video>
+          <div class="seed-frame">
+            <video controls autoplay muted loop playsinline preload="auto" poster="screens/02_semena_v_poryadke.jpg">
+              <source src="video/seeds.mp4" type="video/mp4">
+            </video>
+          </div>
           <div>
             <h3>Семена в порядке</h3>
             <p>Культура, сорт, срок годности, фото пакетика. У посадки — глубина, расстояние, срок и удачные соседи. История, какие семена были посажены в какие годы (сезоны), с заметками об урожайности.</p>
