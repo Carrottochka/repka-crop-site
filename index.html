@@ -216,35 +216,19 @@
       margin-bottom: 14px;
     }
     .seed-frame {
-      position: relative;
       width: min(320px, 100%);
-      line-height: 0;
     }
-    .seed-screen {
+    .seed-frame video {
       display: block;
       width: 100%;
       height: auto;
+      box-sizing: border-box;
+      border: 3px solid #111;
       border-radius: 22px;
-      background: transparent;
-    }
-    .seed-source {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .seed-sound {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 2;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(17, 17, 17, 0.78);
-      color: #fff;
-      font: 600 13px/1 Manrope, "Segoe UI", sans-serif;
-      padding: 8px 12px;
+      background: #111;
+      opacity: 0.999;
+      -webkit-clip-path: inset(0 round 22px);
+      clip-path: inset(0 round 22px);
     }
     .seed-demo h3 {
       margin: 0 0 8px;
@@ -372,11 +356,9 @@
         <p class="intro">Шесть разделов, которыми пользуются в сезон, а не один раз весной.</p>
         <article class="seed-demo">
           <div class="seed-frame">
-            <canvas class="seed-screen" width="320" height="636" aria-label="Запись раздела семян"></canvas>
-            <video class="seed-source" autoplay muted loop playsinline preload="auto" poster="screens/02_semena_v_poryadke.jpg">
+            <video controls autoplay muted loop playsinline preload="auto" poster="screens/02_semena_v_poryadke.jpg">
               <source src="video/seeds.mp4" type="video/mp4">
             </video>
-            <button class="seed-sound" type="button" aria-pressed="false">Звук</button>
           </div>
           <div>
             <h3>Семена в порядке</h3>
@@ -441,107 +423,6 @@
     </footer>
   </div>
   <script>
-    (function () {
-      var frame = document.querySelector(".seed-frame");
-      if (!frame) return;
-      var video = frame.querySelector("video");
-      var canvas = frame.querySelector("canvas");
-      var button = frame.querySelector(".seed-sound");
-      var ctx = canvas.getContext("2d");
-      var poster = new Image();
-      var viewWidth = 320;
-      var viewHeight = 636;
-      var running = false;
-      poster.src = video.getAttribute("poster");
-
-      function roundRect(x, y, w, h, r) {
-        r = Math.max(0, Math.min(r, w / 2, h / 2));
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-
-      function resize() {
-        var width = frame.clientWidth || 320;
-        var ratio = video.videoWidth ? video.videoHeight / video.videoWidth : 636 / 320;
-        var height = Math.max(1, Math.round(width * ratio));
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var bw = Math.round(width * dpr);
-        var bh = Math.round(height * dpr);
-        if (canvas.width !== bw || canvas.height !== bh) {
-          canvas.width = bw;
-          canvas.height = bh;
-        }
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        viewWidth = width;
-        viewHeight = height;
-      }
-
-      function draw() {
-        resize();
-        ctx.clearRect(0, 0, viewWidth, viewHeight);
-        ctx.save();
-        roundRect(0, 0, viewWidth, viewHeight, 22);
-        ctx.clip();
-        if (video.readyState >= 2) ctx.drawImage(video, 0, 0, viewWidth, viewHeight);
-        else if (poster.complete && poster.naturalWidth) ctx.drawImage(poster, 0, 0, viewWidth, viewHeight);
-        ctx.restore();
-        var inset = 1.5;
-        roundRect(inset, inset, viewWidth - inset * 2, viewHeight - inset * 2, 20.5);
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "#111";
-        ctx.stroke();
-      }
-
-      function tick() {
-        if (!running) return;
-        draw();
-        requestAnimationFrame(tick);
-      }
-
-      function start() {
-        if (running) return;
-        running = true;
-        tick();
-      }
-
-      function stop() {
-        running = false;
-        draw();
-      }
-
-      button.addEventListener("click", function () {
-        video.muted = !video.muted;
-        button.textContent = video.muted ? "Звук" : "Тихо";
-        button.setAttribute("aria-pressed", String(!video.muted));
-        if (video.paused) video.play();
-      });
-      canvas.addEventListener("click", function () {
-        if (video.paused) video.play();
-        else video.pause();
-      });
-      video.addEventListener("play", start);
-      video.addEventListener("pause", stop);
-      video.addEventListener("loadeddata", function () {
-        draw();
-        video.play().catch(function () {});
-      });
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) running = false;
-        else if (!video.paused) start();
-      });
-      window.addEventListener("resize", draw);
-      if (poster.complete) draw();
-      else poster.addEventListener("load", draw);
-      video.play().catch(function () {});
-      if (!video.paused) start();
-    })();
     document.addEventListener("click", function (event) {
       var link = event.target.closest("[data-goal]");
       var id = window.REPKA_METRIKA_ID;
