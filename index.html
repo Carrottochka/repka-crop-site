@@ -154,18 +154,6 @@
     }
     .hero-shot img { border-radius: 28px; }
 
-    .shots {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
-      padding: 18px 0 10px;
-    }
-    .shot {
-      margin: 0;
-      filter: drop-shadow(0 12px 28px rgba(48, 72, 24, 0.1));
-    }
-    .shot img { border-radius: 18px; }
-
     .reviews { grid-template-columns: repeat(3, 1fr); }
     .review-meta {
       margin: 12px 0 0;
@@ -208,17 +196,25 @@
       color: var(--muted);
     }
 
-    .seed-demo {
+    .inside-grid {
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
-      gap: 28px;
-      align-items: center;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 40px;
       margin-bottom: 14px;
     }
-    .seed-frame {
-      width: min(320px, 100%);
+    .seed-demo,
+    .shot-demo {
+      display: grid;
+      gap: 18px;
+      align-items: center;
+      margin: 0;
     }
-    .seed-frame video {
+    .seed-demo { grid-template-columns: 220px minmax(0, 1fr); }
+    .shot-demo { grid-template-columns: minmax(0, 1fr) 220px; }
+    .seed-frame,
+    .shot-frame { width: 100%; }
+    .seed-frame video,
+    .shot-frame img {
       display: block;
       width: 100%;
       height: auto;
@@ -226,15 +222,19 @@
       border: 3px solid #111;
       border-radius: 22px;
       background: #111;
+    }
+    .seed-frame video {
       opacity: 0.999;
       -webkit-clip-path: inset(0 round 22px);
       clip-path: inset(0 round 22px);
     }
-    .seed-demo h3 {
+    .seed-demo h3,
+    .shot-demo h3 {
       margin: 0 0 8px;
       font-size: 22px;
     }
-    .seed-demo p {
+    .seed-demo p,
+    .shot-demo p {
       margin: 0;
       color: var(--muted);
     }
@@ -267,15 +267,8 @@
     @media (max-width: 900px) {
       .hero, .close { grid-template-columns: 1fr; display: grid; }
       .hero-shot { justify-self: center; }
-      .shots {
-        grid-template-columns: repeat(5, 210px);
-        overflow-x: auto;
-        padding-bottom: 16px;
-        scroll-snap-type: x mandatory;
-      }
-      .shot { scroll-snap-align: start; }
-      .grid, .reviews, .seed-demo { grid-template-columns: 1fr; }
-      .seed-frame { order: 2; }
+      .inside-grid, .grid, .reviews, .seed-demo, .shot-demo { grid-template-columns: 1fr; }
+      .seed-frame, .shot-frame { order: 2; width: min(280px, 100%); }
       .close { display: block; }
       .close .btn { margin-top: 18px; }
     }
@@ -334,51 +327,50 @@
         </div>
       </section>
 
-      <section class="shots" aria-label="Экраны приложения">
-        <figure class="shot">
-          <img src="screens/02_semena_v_poryadke.jpg" alt="Список семян: культура, сорт, количество и срок годности">
-        </figure>
-        <figure class="shot">
-          <img src="screens/03_vshody_pod_prismotron.jpg" alt="Журнал наблюдений: посев рассады по культурам и датам">
-        </figure>
-        <figure class="shot">
-          <img src="screens/04_uchastok_na_ladoni.jpg" alt="Схема участка сезона с грядками и посадками">
-        </figure>
-        <figure class="shot">
-          <img src="screens/05_mnogoletniki.jpg" alt="Многолетники: кустарники и расписание ухода">
-        </figure>
-        <figure class="shot">
-          <img src="screens/01_vse_v_odnom_meste.jpg" alt="Главный экран Репки: семена, многолетники, участок, календарь и журнал">
-        </figure>
-      </section>
-
       <section class="section">
         <h2>Что лежит внутри</h2>
         <p class="intro">Шесть разделов, которыми пользуются в сезон, а не один раз весной.</p>
-        <article class="seed-demo">
-          <div class="seed-frame">
-            <video controls autoplay muted loop playsinline preload="auto" poster="screens/02_semena_v_poryadke.jpg">
-              <source src="video/seeds.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div>
-            <h3>Семена в порядке</h3>
-            <p>Культура, сорт, срок годности, фото пакетика. У посадки — глубина, расстояние, высота срок и удачные соседи. История, какие семена были посажены в какие годы (сезоны), с заметками об урожайности.</p>
-          </div>
-        </article>
+        <div class="inside-grid">
+          <article class="seed-demo">
+            <div class="seed-frame">
+              <video controls autoplay muted loop playsinline preload="auto" poster="screens/02_semena_v_poryadke.jpg">
+                <source src="video/seeds.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div>
+              <h3>Семена в порядке</h3>
+              <p>Культура, сорт, срок годности, фото пакетика. У посадки — глубина, расстояние, высота срок и удачные соседи. История, какие семена были посажены в какие годы (сезоны), с заметками об урожайности.</p>
+            </div>
+          </article>
+          <article class="shot-demo">
+            <div>
+              <h3>Всходы под присмотром</h3>
+              <p>Журнал рассады и грунта: что посеяно, в каком количестве и в какой день. Удобно сверять, не листая пакеты.</p>
+            </div>
+            <div class="shot-frame">
+              <img src="screens/03_vshody_pod_prismotron.jpg" alt="Журнал наблюдений: посев рассады по культурам и датам">
+            </div>
+          </article>
+          <article class="shot-demo">
+            <div>
+              <h3>Участок на ладони</h3>
+              <p>Схема грядок на сезон. Видно, где картофель, где зелень и что освободится к следующей посадке.</p>
+            </div>
+            <div class="shot-frame">
+              <img src="screens/04_uchastok_na_ladoni.jpg" alt="Схема участка сезона с грядками и посадками">
+            </div>
+          </article>
+          <article class="shot-demo">
+            <div>
+              <h3>Многолетники под контролем</h3>
+              <p>Кусты, цветы, травы и деревья. Обрезка, подкормка, защита и полив — с расписанием на год.</p>
+            </div>
+            <div class="shot-frame">
+              <img src="screens/05_mnogoletniki.jpg" alt="Многолетники: кустарники и расписание ухода">
+            </div>
+          </article>
+        </div>
         <div class="grid">
-          <article class="card">
-            <h3>Всходы под присмотром</h3>
-            <p>Журнал рассады и грунта: что посеяно, в каком количестве и в какой день. Удобно сверять, не листая пакеты.</p>
-          </article>
-          <article class="card">
-            <h3>Участок на ладони</h3>
-            <p>Схема грядок на сезон. Видно, где картофель, где зелень и что освободится к следующей посадке.</p>
-          </article>
-          <article class="card">
-            <h3>Многолетники под контролем</h3>
-            <p>Кусты, цветы, травы и деревья. Обрезка, подкормка, защита и полив — с расписанием на год.</p>
-          </article>
           <article class="card">
             <h3>Календарь работ</h3>
             <p>Задачи на конкретный день и лунный календарь садовода.</p>
